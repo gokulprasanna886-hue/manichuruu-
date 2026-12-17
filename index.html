@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Thangoo ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff789d;
+  --rose: #ffb6c9;
+  --dark: #170b13;
+  --card: #29121f;
+  --white: #fff4f7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(circle, #522039, #170b13 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity 1s, visibility 1s;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-content {
+  max-width: 500px;
+}
+
+.gift {
+  font-size: 85px;
+  animation: bounce 1.5s infinite;
+  display: block;
+  margin-bottom: 25px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+.intro-content h1 {
+  color: var(--rose);
+  font-size: clamp(25px, 6vw, 42px);
+  margin-bottom: 15px;
+}
+
+.intro-content p {
+  line-height: 2;
+  color: #f8cad7;
+  margin-bottom: 25px;
+}
+
+.main-btn {
+  border: none;
+  background: linear-gradient(120deg, #ff638f, #ff9bb5);
+  color: #35101e;
+  font-weight: 700;
+  padding: 14px 30px;
+  border-radius: 50px;
+  box-shadow: 0 5px 30px #ff638f55;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 5px 40px #ff638f99;
+}
+
+header {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at 50% 40%, #67253f66, transparent 65%);
+  position: relative;
+}
+
+.hero {
+  max-width: 750px;
+  animation: fadeUp 1.5s ease;
+}
+
+.heart-big {
+  font-size: 65px;
+  display: block;
+  animation: heartbeat 1.5s infinite;
+  margin-bottom: 25px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+.hero h1 {
+  font-size: clamp(30px, 7vw, 58px);
+  color: var(--rose);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #e9c2d0;
+  line-height: 2.1;
+  font-size: 15px;
+}
+
+.hero .main-btn {
+  margin-top: 30px;
+}
+
+section {
+  padding: 85px 20px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(24px, 5vw, 36px);
+  color: var(--rose);
+  margin-bottom: 18px;
+}
+
+.section-sub {
+  text-align: center;
+  color: #c99bab;
+  margin-bottom: 45px;
+  line-height: 1.9;
+}
+
+.card {
+  background: linear-gradient(145deg, #321728, #21101b);
+  border: 1px solid #ff9bb522;
+  border-radius: 22px;
+  padding: 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 35px #0003;
+  transition: .4s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #ff91b455;
+}
+
+.card h3 {
+  color: #ff9db9;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.card p {
+  color: #f1dce4;
+  line-height: 2.2;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.number {
+  color: #ff789d;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.highlight {
+  background: linear-gradient(120deg, #4b1e34, #281321);
+  border-radius: 25px;
+  padding: 40px 25px;
+  text-align: center;
+  border: 1px solid #ff9bb544;
+  margin: 35px 0;
+}
+
+.highlight .crown {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.highlight h2 {
+  color: #ffb6c9;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.highlight p {
+  color: #f3d8e2;
+  line-height: 2.2;
+}
+
+.promise {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.promise-item {
+  background: #2b1522;
+  border: 1px solid #ff9bb522;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.promise-item span {
+  font-size: 35px;
+}
+
+.promise-item p {
+  margin-top: 15px;
+  color: #f4d6e0;
+  line-height: 1.9;
+}
+
+.letter-area {
+  text-align: center;
+}
+
+.envelope {
+  width: 230px;
+  height: 150px;
+  margin: 35px auto;
+  background: #ff8eae;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 15px 45px #ff719344;
+  transition: .4s;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 90px solid #ffb6ca;
+  transform-origin: top;
+  transition: .6s;
+  z-index: 3;
+}
+
+.envelope:after {
+  content: "❤️";
+  position: absolute;
+  font-size: 35px;
+  top: 65px;
+  left: 97px;
+  z-index: 4;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope.open {
+  transform: translateY(10px);
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  background: linear-gradient(145deg, #fff0f4, #ffe0e9);
+  color: #4c2033;
+  border-radius: 18px;
+  padding: 30px 25px;
+  line-height: 2.2;
+  white-space: pre-line;
+  animation: fadeUp .8s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+.letter h2 {
+  color: #a52f5a;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.letter p {
+  margin-bottom: 18px;
+}
+
+.final-message {
+  text-align: center;
+  padding: 65px 20px;
+  background: radial-gradient(circle, #5b1e3c, #170b13 75%);
+}
+
+.final-message h2 {
+  color: #ffb6c9;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.final-message p {
+  color: #f4d7e1;
+  line-height: 2.2;
+  max-width: 650px;
+  margin: auto;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #b9879b;
+  font-size: 13px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatUp linear forwards;
+  opacity: .7;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  section { padding: 65px 17px; }
+  .card { padding: 22px 19px; }
+  .letter { padding: 25px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SURPRISE INTRO -->
+<div id="intro">
+  <div class="intro-content">
+    <span class="gift">🎁</span>
+    <h1>ஒரு சின்ன Surprise...</h1>
+    <p>
+      உனக்காக நான் மனதார உருவாக்கிய ஒரு சின்ன உலகம் இது.
+      இதைத் திறப்பதற்கு முன், ஒரு நிமிடம் எனக்காக ஒதுக்குவாயா?
+    </p>
+    <button class="main-btn" onclick="openSurprise()">
+      Open Your Surprise ❤️
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<header>
+  <div class="hero">
+    <span class="heart-big">❤️</span>
+    <h1>என் உயிரான தங்கத்திற்கு...</h1>
+    <p>
+      சில வார்த்தைகள் சொல்லாமல் போய்விட்டேன்.<br>
+      சில உணர்வுகளைப் புரிந்துகொள்ளத் தவறிவிட்டேன்.<br>
+      உன் மனதைப் புண்படுத்தியதற்காக இன்று<br>
+      என் மனதிலிருந்து மன்னிப்புக் கேட்கிறேன்.
+    </p>
+    <button class="main-btn" onclick="document.getElementById('poems').scrollIntoView()">
+      Read My Heart ↓
+    </button>
+  </div>
+</header>
+
+<!-- INTRODUCTION -->
+<section>
+  <div class="container reveal">
+    <h2 class="section-title">முதலில் ஒரு விஷயம்... 🥺</h2>
+    <p class="section-sub">
+      இது உன்னைச் சமாதானப்படுத்துவதற்காக மட்டும் எழுதப்பட்ட வார்த்தைகள் இல்லை.
+      நான் செய்த தவறுகளை உணர்ந்து, என் மனதில் இருப்பதைச் சொல்லும் முயற்சி.
+    </p>
+
+    <div class="card">
+      <p>
+        நான் உன்னைச் சரியாகக் கவனிக்கவில்லை.
+        உன் மனதில் என்ன இருக்கிறது என்று கேட்க வேண்டிய நேரத்தில்
+        கேட்காமல் இருந்துவிட்டேன்.
+
+        உனக்கு என் அன்பும் அக்கறையும் தேவைப்பட்ட நேரத்தில்
+        அதைச் சரியாக வெளிப்படுத்தவில்லை.
+
+        நீ வருத்தப்பட்டபோது உன் உணர்வுகளைப் புரிந்துகொள்வதற்குப் பதிலாக
+        சில நேரங்களில் உன்னை இன்னும் கஷ்டப்படுத்திவிட்டேன்.
+
+        இதற்கெல்லாம் எந்தச் சாக்குப்போக்கும் சொல்ல விரும்பவில்லை.
+
+        நான் செய்தது தவறு. அதை நான் ஒத்துக்கொள்கிறேன்.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- POEMS -->
+<section id="poems">
+  <div class="container">
+    <h2 class="section-title">என் மனதிலிருந்து சில வரிகள் ❤️</h2>
+    <p class="section-sub">
+      உனக்காக... உன் மனதை நினைத்து...
+    </p>
+
+    <div class="card reveal">
+      <div class="number">01 — MY REALIZATION</div>
+      <h3>உன் மனதில் நான் சேர்த்த வலி...</h3>
+      <p>
+உன் மனதில் எவ்வளவு வலியைச் சேர்த்துவிட்டேன்
+என்று இன்றுதான் உணர்கிறேன்...
+
+உன் சின்னச் சின்ன ஆசைகளைக் கூட
+கவனிக்காமல் விட்டுவிட்டேன்.
+
+நீ என்னிடம் எதிர்பார்த்தது பெரிய விஷயங்கள் இல்லை;
+கொஞ்சம் அன்பு, கொஞ்சம் அக்கறை,
+உன் உணர்வுகளைப் புரிந்துகொள்ளும் ஒரு மனம்.
+
+அதைக்கூட சில நேரங்களில் கொடுக்கத் தவறிவிட்டேன்.
+மன்னித்துவிடு என் தங்கமே...
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">02 — MY QUEEN 👑</div>
+      <h3>உன் மதிப்பை உணர்கிறேன்...</h3>
+      <p>
+இத்தனை நாள் உன்னை ஒரு ராணியைப் போல
+பார்த்துக்கொள்ளத் தவறிவிட்டேன்...
+
+உன் அன்பை சாதாரணமாக எடுத்துக்கொண்டேன்.
+உன் பொறுமையைப் புரிந்துகொள்ளவில்லை.
+
+உன்னைப் புரிந்துகொள்ள வேண்டியவன் நான்தான்.
+உன் மனதைப் புண்படுத்தியதும் நான்தான்.
+
+இனிமேல் என் வார்த்தைகளால் மட்டும் அல்ல,
+என் செயல்களாலும் உன் மதிப்பை உணர்த்த விரும்புகிறேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">03 — YOUR SMILE</div>
+      <h3>உன்னைச் சிரிக்க வைக்க வேண்டிய நான்...</h3>
+      <p>
+உன்னைச் சிரிக்க வைக்க வேண்டிய நான்,
+உன்னை அழ வைத்துவிட்டேன்...
+
+உன் சிரிப்பில் சந்தோஷப்பட வேண்டிய நான்,
+உன் கண்ணீருக்குக் காரணமாகிவிட்டேன்.
+
+உன் மனதில் அமைதியாக இருக்க வேண்டிய நான்,
+உன் மனதில் வலியை ஏற்படுத்திவிட்டேன்.
+
+இதற்காக உண்மையாகவே வருந்துகிறேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">04 — TOMORROW</div>
+      <h3>நாளைய என் அன்பு...</h3>
+      <p>
+நேற்றைய என் தவறுகளை மாற்ற முடியாது,
+ஆனால் நாளைய என் அன்பை மாற்ற முடியும்.
+
+கடந்த காலத்தை அழிக்க முடியாது,
+ஆனால் அதே தவறுகளை மீண்டும் செய்யாமல்
+என்னை மாற்றிக்கொள்ள முடியும்.
+
+உன் நம்பிக்கையைத் திரும்பப் பெற
+நான் பொறுமையாக முயற்சி செய்வேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">05 — LITTLE THINGS</div>
+      <h3>உனக்குப் பெரிய பரிசுகள் வேண்டாம்...</h3>
+      <p>
+உனக்குப் பெரிய பரிசுகள் கொடுக்க வேண்டும் என்பதில்லை...
+
+நீ சாப்பிட்டாயா என்று கேட்க வேண்டும்.
+உன் உடல்நலம் எப்படி இருக்கிறது என்று தெரிந்துகொள்ள வேண்டும்.
+நீ சோர்வாக இருக்கும்போது உனக்காக நேரம் ஒதுக்க வேண்டும்.
+
+உன் சின்னச் சின்ன விஷயங்களைக் கூட
+அன்போடு கவனிக்க வேண்டும்.
+
+அதுதான் உண்மையான அன்பு என்று
+இப்போது புரிந்துகொள்கிறேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">06 — UNDERSTANDING</div>
+      <h3>உன் கோபத்திற்குப் பின்னால்...</h3>
+      <p>
+நீ கோபப்பட்டபோது உன் கோபத்தை மட்டுமே பார்த்தேன்.
+அதற்குப் பின்னால் இருந்த உன் வலியைப் பார்க்கவில்லை.
+
+நீ அமைதியாக இருந்தபோது
+உனக்கு என்ன வேண்டும் என்று கேட்கவில்லை.
+
+உன் உணர்வுகளுக்கு மதிப்பு கொடுக்கத் தவறிவிட்டேன்.
+
+இப்போது உன்னைப் புரிந்துகொள்ள விரும்புகிறேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">07 — MY PROMISE</div>
+      <h3>இன்று உன்னிடம் ஒரு வாக்குறுதி...</h3>
+      <p>
+இன்று உன்னிடம் ஒரு வாக்குறுதி கேட்கவில்லை.
+என்னை உடனே மன்னிக்க வேண்டும் என்றும் சொல்லவில்லை.
+
+ஆனால் என்னை மாற்றிக்கொள்ள
+ஒரு உண்மையான முயற்சி செய்வேன்.
+
+வார்த்தைகளால் மட்டும் அன்பைக் காட்டாமல்,
+உன் உணர்வுகளை மதிக்கும் விதமாக
+என் செயல்களிலும் அன்பைக் காட்டுவேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">08 — YOU ARE SPECIAL</div>
+      <h3>என் மனதின் அழகே...</h3>
+      <p>
+நிலவுக்கு ஒளி அழகு,
+மலருக்குப் புன்னகை அழகு,
+மழைக்குப் பூமியின் வாசம் அழகு...
+
+என் வாழ்க்கையில் உன் அன்பு அழகு.
+
+உன் மனதைப் புண்படுத்தியதற்காக
+என் மனதார மன்னிப்புக் கேட்கிறேன்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">09 — DISTANCE ❤️</div>
+      <h3>தூரம் இருந்தாலும்...</h3>
+      <p>
+உன் அருகில் இல்லாத தூரத்தைச் சொல்லி,
+உன் அன்பைக் கவனிக்காமல் இருக்க மாட்டேன்.
+
+ஒரு அழைப்பு, ஒரு குறுஞ்செய்தி,
+ஒரு குரல் பதிவு...
+
+இந்தச் சின்னச் சின்ன விஷயங்களில்கூட
+என் அன்பையும் அக்கறையையும்
+உனக்கு உணர்த்த முயற்சி செய்வேன்.
+
+தூரம் இருந்தாலும் உன் உணர்வுகள்
+எனக்கு முக்கியம்.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="number">10 — SORRY, MY LOVE</div>
+      <h3>மன்னித்துவிடு என் ராணியே...</h3>
+      <p>
+உன்னைப் புண்படுத்திய நாட்களுக்காக மன்னிப்புக் கேட்கிறேன்.
+
+உன் மனதைப் புரிந்துகொள்ளத் தவறியதற்காக
+மன்னிப்புக் கேட்கிறேன்.
+
+உனக்குத் தேவைப்பட்ட நேரத்தில்
+உன் பக்கம் நிற்காமல் போனதற்காக
+மன்னிப்புக் கேட்கிறேன்.
+
+உன் அன்பை இன்னும் அழகாகப் பாதுகாத்திருக்க வேண்டும்.
+
+மன்னித்துவிடு என் ராணியே... ❤️
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUEEN SECTION -->
+<section>
+  <div class="container reveal">
+    <div class="highlight">
+      <div class="crown">👑</div>
+      <h2>My One And Only Queen</h2>
+      <p>
+        உன்னை ஒரு ராணியாக உணர வைக்க வேண்டியவன் நான்.
+        உன் உணர்வுகளை மதிக்க வேண்டியவன் நான்.
+        உன் மனதில் அமைதியையும் சந்தோஷத்தையும்
+        உருவாக்க முயற்சி செய்ய வேண்டியவன் நான்.
+
+        உன் மதிப்பு எனக்குப் புரிகிறது, தங்கமே. ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section>
+  <div class="container reveal">
+    <h2 class="section-title">என்னுடைய சிறிய வாக்குறுதிகள் ❤️</h2>
+    <p class="section-sub">
+      பெரிய பெரிய வார்த்தைகள் இல்லை. உண்மையான முயற்சிகள்.
+    </p>
+
+    <div class="promise">
+      <div class="promise-item">
+        <span>💗</span>
+        <p>உன் உணர்வுகளை அலட்சியப்படுத்தாமல் கேட்பேன்.</p>
+      </div>
+
+      <div class="promise-item">
+        <span>🌷</span>
+        <p>உன் உடல்நலம் மற்றும் சந்தோஷத்தை அக்கறையுடன் கவனிப்பேன்.</p>
+      </div>
+
+      <div class="promise-item">
+        <span>📞</span>
+        <p>நேரம் ஒதுக்கி உன்னுடன் பேச முயற்சி செய்வேன்.</p>
+      </div>
+
+      <div class="promise-item">
+        <span>🤍</span>
+        <p>உன் கோபத்தையும் அமைதியையும் புரிந்துகொள்ள முயற்சி செய்வேன்.</p>
+      </div>
+
+      <div class="promise-item">
+        <span>🫶</span>
+        <p>என் தவறுகளை மறைக்காமல் ஏற்றுக்கொள்வேன்.</p>
+      </div>
+
+      <div class="promise-item">
+        <span>🌙</span>
+        <p>உனக்குத் தேவையான நேரத்தையும் இடத்தையும் மதிப்பேன்.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section>
+  <div class="container reveal letter-area">
+    <h2 class="section-title">உனக்காக ஒரு கடிதம்... 💌</h2>
+    <p class="section-sub">
+      இந்தக் கடிதத்தில் என் மனதில் இருக்கும் உண்மையான வார்த்தைகள் இருக்கின்றன.
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+    <p style="color:#ffb6c9;margin-bottom:25px;">
+      மேலே இருக்கும் கடிதத்தைத் தொட்டு திறக்கவும் ❤️
+    </p>
+
+    <div class="letter" id="letter">
+      <h2>என் உயிரான தங்கத்திற்கு… ❤️🥺</h2>
+
+      <p>என் செல்லமே…</p>
+
+      <p>
+முதலில் உன்னிடம் மனதார மன்னிப்புக் கேட்டுக்கொள்கிறேன்.
+
+உன்னை நான் சரியாகக் கவனிக்கவில்லை.
+உன் உடல்நலம் எப்படி இருக்கிறது,
+நீ நன்றாக இருக்கிறாயா,
+சாப்பிட்டாயா, ஓய்வெடுத்தாயா என்று
+நான் முதலில் கேட்க வேண்டியவன்.
+
+ஆனால் அதைக்கூட சில நேரங்களில்
+சரியாகச் செய்யாமல் விட்டுவிட்டேன்.
+      </p>
+
+      <p>
+நீ என்னிடம் எதிர்பார்த்த அன்பையும் அக்கறையையும்
+சரியாகக் கொடுக்கத் தவறிவிட்டேன்.
+
+நீ என்னிடம் பேச விரும்பிய நேரங்களில்
+உனக்குத் தேவையான நேரத்தை ஒதுக்கவில்லை.
+உன் மனதில் என்ன இருக்கிறது என்று
+புரிந்துகொள்ள முயற்சி செய்யவில்லை.
+
+இதனால் நீ எவ்வளவு கஷ்டப்பட்டிருப்பாய்
+என்று இப்போது உணர்கிறேன்.
+      </p>
+
+      <p>
+உன்னை வருத்தப்படுத்த வேண்டும் என்று
+நான் ஒருபோதும் நினைத்ததில்லை.
+ஆனால் என் செயல்களால் உன் மனம்
+புண்பட்டிருக்கிறது என்ற உண்மையை
+மறுக்க முடியாது.
+
+அதற்கு எந்தச் சாக்குப்போக்கும் சொல்ல மாட்டேன்.
+நான் செய்தது தவறு.
+அதற்காக உண்மையாகவே வருந்துகிறேன்.
+      </p>
+
+      <p>
+எனக்கு உன்னிடம் நிறைய அன்பு இருக்கிறது.
+ஆனால் அந்த அன்பை நீ உணரும்படி
+நான் வெளிப்படுத்தவில்லை என்றால்,
+அந்த அன்புக்கு என்ன அர்த்தம்?
+
+இனிமேல் வார்த்தைகளால் மட்டும்
+உன்னைச் சமாதானப்படுத்த விரும்பவில்லை.
+என் செயல்களால் உனக்குக் காட்ட விரும்புகிறேன்.
+      </p>
+
+      <p>
+உன் உடல்நலம், உன் சந்தோஷம்,
+உன் சின்னச் சின்ன ஆசைகள்,
+உன் மனதில் இருக்கும் கவலைகள்,
+எல்லாவற்றையும் அக்கறையுடன்
+கவனிக்க முயற்சி செய்வேன்.
+
+நீ பேச விரும்பும்போது கேட்பேன்.
+நீ வருத்தமாக இருக்கும்போது புரிந்துகொள்ள முயற்சி செய்வேன்.
+உனக்குத் தேவையான நேரத்தையும் மதிப்பேன்.
+      </p>
+
+      <p>
+நான் சொல்வதையெல்லாம் உடனே நம்ப வேண்டும்
+என்று உன்னிடம் எதிர்பார்க்கவில்லை.
+
+என்னை உடனே மன்னிக்க வேண்டும் என்றும்
+உன்னை வற்புறுத்த மாட்டேன்.
+
+உன் மனதில் இருக்கும் வலியைச் சரிசெய்ய
+எனக்கு நேரம் தேவைப்படலாம்.
+அந்த நேரத்தில் என் பொறுமையையும்
+உண்மையான முயற்சியையும் காட்ட விரும்புகிறேன்.
+      </p>
+
+      <p>
+என் தங்கமே...
+
+உன் சிரிப்பு எனக்கு முக்கியம்.
+உன் மன அமைதி எனக்கு முக்கியம்.
+உன் உணர்வுகள் எனக்கு முக்கியம்.
+
+உன்னைப் புண்படுத்தியதற்காக
+மீண்டும் ஒருமுறை மனதார மன்னிப்புக் கேட்கிறேன்.
+
+மன்னித்துவிடு என் செல்லமே...
+மன்னித்துவிடு என் தங்கமே...
+      </p>
+
+      <p style="text-align:center;font-weight:700;color:#a52f5a;">
+        I am really sorry, my love. ❤️
+
+        உன்னை மிகவும் நேசிக்கிறேன். 🥺
+      </p>
+
+      <p style="text-align:right;font-weight:700;">
+        என்றும் அன்புடன்,<br>
+        உன் Gokul ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="final-message reveal">
+  <h2>ஒரு கடைசி வேண்டுகோள்... 🥺</h2>
+  <p>
+    இந்த website உன் மனதில் இருக்கும் எல்லா வலிகளையும்
+    உடனே சரிசெய்துவிடாது என்பது எனக்குத் தெரியும்.
+
+    ஆனால் என் தவறுகளை உணர்ந்து,
+    உன்னிடம் உண்மையாக மன்னிப்புக் கேட்கிறேன்
+    என்பதை மட்டும் புரிந்துகொள்.
+
+    உனக்கு நேரம் தேவைப்பட்டால் எடுத்துக்கொள்.
+    உன் உணர்வுகளை நான் மதிக்கிறேன்.
+
+    <br><br>
+    <strong style="color:#ffb6c9;">
+      மன்னித்துவிடு என் தங்கமே... ❤️
+    </strong>
+  </p>
+</div>
+
+<footer>
+  Made with love, honesty and a little hope ❤️<br>
+  Forever wishing you happiness.
+</footer>
+
+<script>
+// OPEN SURPRISE
+function openSurprise() {
+  document.getElementById("intro").classList.add("hide");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// OPEN LETTER
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+
+  envelope.classList.toggle("open");
+  letter.classList.toggle("show");
+
+  if (letter.classList.contains("show")) {
+    setTimeout(() => {
+      letter.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 300);
+  }
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// FLOATING HEARTS
+const hearts = ["❤️"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 11000);
+}
+
+setInterval(createHeart, 650);
+</script>
+
+</body>
+</html>
